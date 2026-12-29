@@ -121,3 +121,61 @@ jobs:
             app/build/room-schema-evidence/provenance.json
           if-no-files-found: error
           retention-days: 14
+
+  release-update:
+    # Exercise the release variant separately from the debug instrumentation suite.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check out the signed 0.1.0 source baseline
+        uses: actions/checkout@v5
+        with:
+          ref: 4d076cbae4a1d95d81f2ee5127739d685821b12a
+          path: .baseline
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: true
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0 emulator"
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build release variants and verify the unsigned candidate
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon :app:assembleRelease
+          mkdir -p "$RUNNER_TEMP/upgrade" candidate
+          cp app/build/outputs/apk/release/app-release-unsigned.apk candidate/
+          python3 .github/scripts/check-release.py
+          cd .baseline
+          ./gradlew :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/upgrade/baseline.apk"
+          # Test whether old code reads the updated data without a destructive downgrade.
+          sed -i 's/versionCode = 1$/versionCode = 3/' app/build.gradle.kts
+          ./gradlew --stop
+          ./gradlew --no-daemon :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/upgrade/fallback.apk"
+      - name: Sign disposable test copies and rehearse updates on API 26 and 35
+        run: bash .github/scripts/test-update.sh
+      - name: Retain unsigned release for private signing
+        uses: actions/upload-artifact@v6
+        with:
+          name: aloeil-release-unsigned
+          path: |
+            candidate/app-release-unsigned.apk
+            candidate/app-release-unsigned.apk.sha256
+            candidate/manifest.xml
+            candidate/provenance.json
+          if-no-files-found: error
+          retention-days: 14
