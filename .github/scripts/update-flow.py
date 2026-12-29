@@ -39,6 +39,7 @@ def open_app():
 
 def install(name, code):
     verify_device()
+    print(f"API {api} installing {name}", flush=True)
     result = adb("install", "-r", str(Path(work) / (name + "-test.apk")))
     if "Success" not in result or not re.search(
             rf"\bversionCode={code}\b", shell("dumpsys", "package", PACKAGE)):
@@ -47,6 +48,7 @@ def install(name, code):
 
 
 def find(label, tap=False):
+    print(f"API {api} checking {label!r}", flush=True)
     # A heading and a button can have the same text. Prefer the actionable node.
     for attempt in range(9):
         path = "/sdcard/aloeil-ui.xml"

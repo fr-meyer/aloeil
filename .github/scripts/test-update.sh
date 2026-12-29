@@ -26,8 +26,19 @@ run_device() (
   api=$1
   image="system-images;android-$api;default;x86_64"
   sdkmanager "$image"
-  avdmanager create avd -n "aloeil$api" -k "$image" --device pixel_2 <<< no
-  emulator -avd "aloeil$api" -port 5580 -no-window -no-audio -no-boot-anim \
+  export ANDROID_USER_HOME="$work/user-$api"
+  export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+  export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+  mkdir -p "$ANDROID_AVD_HOME"
+  name="aloeil$api"
+  avd="$ANDROID_AVD_HOME/$name.avd"
+  avdmanager create avd --name "$name" --package "$image" --path "$avd" --force <<< no
+  test -s "$avd/config.ini"
+  # Some tools index the AVD under a different user directory. Use the
+  # absolute location of the profile actually created for this test.
+  printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-%s\n' "$avd" "$api" > "$ANDROID_AVD_HOME/$name.ini"
+  emulator -list-avds | grep -Fx "$name"
+  emulator -avd "aloeil$api" -port 5580 -no-window -no-audio -no-boot-anim -memory 2048 -partition-size 2048 \
     -no-snapshot -gpu swiftshader_indirect -accel on >"$work/emulator-$api.log" 2>&1 &
   pid=$!
   trap 'kill "$pid" 2>/dev/null || true; wait "$pid" || true' EXIT
