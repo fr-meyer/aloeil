@@ -1,18 +1,25 @@
 schema_version: 0.1
 project: Aloeil
 workflow: speculoos-v1
-canonical_task: p1-accessible-manual-capture
+canonical_task: p5-validation
 repository:
   upstream: null
   fork: fr-meyer/aloeil
   base_branch: dev
-  working_branch: null
+  working_branch: dev
   default_branch: main
 status:
-  phase: planning
-  pret_a_coder: pending
-  blocker_summary:
-    - Android implementation stack must be selected before code-bearing P2 work
+  phase: completed
+  pret_a_coder: ready
+  blocker_summary: []
+  completed_scope: P0 through P5 implementation and synthetic technical validation
+  excluded_scope: P6 private pilot and release closed without execution
+builder:
+  provider: github-actions
+  workflow: .github/workflows/ci.yml
+  jdk: eclipse-temurin-17-lts
+  gradle_wrapper: 8.11.1
+  emulator: api-30-managed-device-in-ci
 publication_policy:
   repository_visibility: public
   license: Apache-2.0
@@ -61,12 +68,12 @@ surfaces:
     file: .speculoos/surfaces/github.yaml
   github_pull_request:
     enabled: true
-    status: none-active
+    status: merged
     base_branch: dev
-    head_branch: null
+    head_branch: aloeil/p5-csv-usability
     default_branch: main
-    pull_request: null
-    head_sha: null
+    pull_request: https://github.com/fr-meyer/aloeil/pull/9
+    head_sha: 9421c407e9e6093dfb863ab1253acb6587e164f2
   vibe_kanban:
     enabled: planned
     status: not-mapped
@@ -83,7 +90,6 @@ lanes:
     role: merge execution after approval and review gates
 gates:
   before_code:
-    - implementation-stack-selected
     - synthetic-data-only-test-plan
   before_publish:
     - tests-pass
@@ -93,8 +99,6 @@ gates:
     - explicit-user-consent
     - backup-and-restore-acceptance-pass
     - accessibility-validation-pass
-current_task: p1-accessible-manual-capture
-next_tasks:
-  - p1-accessible-manual-capture
-  - p2-local-first-data-recovery
+current_task: p5-validation
+next_tasks: []
 surfaces_local_only: false

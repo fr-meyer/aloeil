@@ -1,13 +1,13 @@
 id: p2-local-first-data-recovery
 title: Build local-first readings data and recovery
 summary: Implement durable on-phone storage, migrations, an outbox, honest save and backup states, and loss-resistant recovery using synthetic fixtures only.
-status: blocked
+status: completed
 branch: aloeil/p2-local-first-data-recovery
 base_branch: dev
 dependencies:
   - p0-product-privacy-brief
-blockers:
-  - Select Kotlin with Jetpack Compose or Flutter before choosing framework-specific storage and test tooling.
+blockers: []
+completion: Local storage, migrations and recovery passed synthetic validation. Device and residual metadata acceptance remain prerequisites for a future pilot.
 scope:
   - local encrypted database and schema migrations
   - immutable reading identifiers and sitting identifiers
@@ -24,12 +24,24 @@ acceptance:
 write_paths:
   - app/
   - docs/architecture/
+  - .github/workflows/
+  - gradle/
+  - gradlew
+  - gradlew.bat
+  - gradle.properties
+  - settings.gradle.kts
+  - build.gradle.kts
+  - .gitignore
+  - README.md
   - .speculoos/tasks/p2-local-first-data-recovery.yaml
   - .speculoos/manifest.yaml
   - .speculoos/surfaces/github.yaml
 validation:
+  - ./gradlew --no-daemon :app:testSyntheticDebugUnitTest :app:pixel2api30DebugAndroidTest
   - git diff --check
 executor: codex-only
-branch_plan: create an isolated worktree from exact dev after the implementation-stack gate is resolved
+branch_plan: The integrated P2 through P5 work on dev includes local storage and recovery.
+evidence:
+  - docs/validation/p5-evidence.md
 private_data_scan: required before publication
 publish_authority: operator-approved implementation go; external writes remain exact-head review gated

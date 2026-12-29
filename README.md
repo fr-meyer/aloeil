@@ -6,11 +6,11 @@ It is **not** a medical device, diagnosis tool, or treatment system. It does not
 
 ## Product direction
 
-- Installed Android app, French-first, with very large touch targets
+- Installed Android app with French, English, and Korean as the initial languages, with very large touch targets
 - Several measurements per eye in one sitting
 - History and graphs that show recorded facts without diagnostic colouring or thresholds
 - The phone is the live copy; an optional encrypted replica must never be required to save
-- Optional app lock, off by default
+- A future optional app lock is planned but is not implemented in the current build; access currently relies on the phone's lock screen
 - Open source under Apache-2.0; user data is never part of this repository
 
 ## Privacy and safety
@@ -21,7 +21,15 @@ See [the approved product and privacy baseline](docs/product-privacy-baseline.md
 
 ## Project status
 
-Repository and Speculoos baseline scaffolding. No app binary, cloud service, account, or health-data collection exists yet.
+The Android implementation and synthetic validation are complete on `dev`.
+[PR #9](https://github.com/fr-meyer/aloeil/pull/9) integrated the validation work.
+[PR #11](https://github.com/fr-meyer/aloeil/pull/11) restricted the test provider
+and updated English, French and Korean count wording. The [validation record](docs/validation/p5-evidence.md)
+links the reviewed commits and Android test results.
+
+The private pilot and public release are outside the completed scope. Any future
+pilot requires representative-device checks, intended-user acceptance and separate
+consent. The earlier signed installation does not qualify later builds.
 
 ## License
 

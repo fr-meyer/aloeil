@@ -1,5 +1,5 @@
 surface: github
-status: bootstrap-planned
+status: repo-created
 repository: fr-meyer/aloeil
 url: https://github.com/fr-meyer/aloeil
 default_branch: main
@@ -10,14 +10,17 @@ project:
   number: null
   url: null
 current_task:
-  id: p1-accessible-manual-capture
+  id: p5-validation
   issue: null
-  pull_request: null
+  pull_request: https://github.com/fr-meyer/aloeil/pull/9
   project_item: null
-  branch: aloeil/p1-accessible-manual-capture
-  status: planned
-  project_status: Todo
+  branch: aloeil/p5-csv-usability
+  status: completed
+  project_status: null
 notes:
   - Repository source and synthetic fixtures are public; real readings are forbidden.
   - Initial repository bootstrap uses the constrained Mergeguez broker.
   - Future feature work targets dev through reviewed pull requests.
+  - Source PRs 7 and 8 retain the original P5 and CSV follow-up history and evidence.
+  - PR 9 merged the P5 synthetic validation work into dev. PR 11 merged the test provider and pluralization follow-up.
+  - The private pilot and release were closed without execution. Representative-device and privacy acceptance are required for any future pilot.

@@ -1,0 +1,26 @@
+id: p3-history-filters-graphs
+title: Review reading history, filters and graphs
+summary: Display saved facts by eye and date with a readable list equivalent for the graph.
+status: completed
+branch: aloeil/p3-history-filters-graphs
+base_branch: dev
+dependencies:
+  - p2-local-first-data-recovery
+scope:
+  - History list, reading details, eye and date filters, and accessible graph
+non_goals:
+  - Diagnostic thresholds, clinical advice or a risk score
+acceptance:
+  - A saved reading remains selectable after reopening the database.
+  - Filters and the graph preserve the recorded facts and keep eyes separate.
+write_paths:
+  - app/
+  - .speculoos/tasks/p3-history-filters-graphs.yaml
+validation:
+  - ./gradlew --no-daemon :app:testSyntheticDebugUnitTest :app:pixel2api30DebugAndroidTest
+  - git diff --check
+executor: codex-only
+branch_plan: PR 5 closed separately. Its head 8bd575f is an ancestor of the PR 6 merge c63c2b1 on dev.
+evidence:
+  - docs/validation/p5-evidence.md
+private_data_scan: required before publication
