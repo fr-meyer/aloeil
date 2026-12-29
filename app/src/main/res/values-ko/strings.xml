@@ -102,6 +102,8 @@
     <string name="above_range">기기 측정 범위 초과</string>
     <string name="add_note">선택 사항인 메모 추가</string>
     <string name="note_label">메모</string>
+    <string name="error_note_length">변경 내용이 반영되지 않았습니다. 1,000자 이내로 수정하거나 표시된 메모를 유지하세요.</string>
+    <string name="keep_note">표시된 메모 유지</string>
     <string name="note_hint">선택 사항, 최대 1,000자.</string>
     <string name="note_summary">메모: %1$s</string>
     <string name="correct_note">메모 수정</string>
@@ -174,7 +176,7 @@
     <string name="csv_cache_cleared">이 휴대전화의 임시 CSV 파일이 삭제되었습니다.</string>
     <string name="csv_cache_error">임시 CSV 파일을 삭제하지 못했습니다. 다시 시도하세요.</string>
     <string name="recovery_unreadable_title">이 기기의 기록을 열 수 없습니다</string>
-    <string name="recovery_unreadable_body">휴대전화에서 암호화된 로컬 데이터를 읽을 수 없습니다. 아직 삭제된 데이터는 없습니다. Aloeil 암호화 백업 파일과 암호가 있다면 읽을 수 없는 로컬 데이터를 초기화한 후 백업을 복원할 수 있습니다. 백업이 없으면 로컬 기록을 복구하지 못할 수 있습니다.</string>
+    <string name="recovery_unreadable_body">휴대전화에서 암호화된 로컬 데이터를 읽을 수 없습니다. Aloeil 암호화 백업 파일과 암호가 있다면 읽을 수 없는 로컬 데이터를 초기화한 후 백업을 복원할 수 있습니다. 백업이 없으면 로컬 기록을 복구하지 못할 수 있습니다.</string>
     <string name="recovery_keep_backup">백업 파일과 암호를 따로 보관하세요. 초기화하지 않고 이 화면을 나갈 수 있습니다.</string>
     <string name="recovery_prepare_reset">로컬 초기화 검토</string>
     <string name="recovery_confirm_title">읽을 수 없는 로컬 데이터를 삭제할까요?</string>

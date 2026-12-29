@@ -47,6 +47,7 @@ internal fun CsvExportScreen(repository: ReadingRepository, onBack: () -> Unit) 
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var snapshot by remember { mutableStateOf<Pair<List<Reading>, List<Sitting>>?>(null) }
+    var loadFailed by remember { mutableStateOf(false) }
     var pendingSaveUri by rememberSaveable { mutableStateOf<String?>(null) }
     var activeSaveId by rememberSaveable { mutableStateOf<String?>(null) }
     val saveState by csvSaveJob.state.collectAsState()
@@ -70,9 +71,11 @@ internal fun CsvExportScreen(repository: ReadingRepository, onBack: () -> Unit) 
             snapshot = it
         }.onFailure {
             if (it is CancellationException) throw it
-            pendingSaveUri = null
-            if (activeSaveId == null) busy = false
-            error = R.string.csv_load_error
+            if (pendingSaveUri != null) {
+                pendingSaveUri = null
+                if (activeSaveId == null) busy = false
+            }
+            loadFailed = true
         }
     }
 
@@ -185,7 +188,12 @@ internal fun CsvExportScreen(repository: ReadingRepository, onBack: () -> Unit) 
     Text(stringResource(R.string.csv_disclosure))
     val data = snapshot
     if (data == null) {
-        if (error == null) Text(stringResource(R.string.loading))
+        if (loadFailed) {
+            Text(stringResource(R.string.csv_load_error), color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive })
+        } else {
+            Text(stringResource(R.string.loading))
+        }
     } else {
         Text(pluralStringResource(
             R.plurals.csv_count,
@@ -201,8 +209,10 @@ internal fun CsvExportScreen(repository: ReadingRepository, onBack: () -> Unit) 
             }
         }
         Text(stringResource(R.string.csv_backup_reminder))
-        // Explain the plaintext cache before the first chooser opens, even when it is empty.
-        Text(stringResource(R.string.csv_cache_disclosure))
+    }
+    // A previous share can still be removed if the current reading list fails to load.
+    if (data != null || hasShareFile) Text(stringResource(R.string.csv_cache_disclosure))
+    if (data != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(
                 onClick = {
@@ -218,31 +228,31 @@ internal fun CsvExportScreen(repository: ReadingRepository, onBack: () -> Unit) 
                 enabled = !busy,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) { Text(stringResource(R.string.csv_share)) }
-            if (hasShareFile) {
-                OutlinedButton(
-                    onClick = {
-                        busy = true
-                        scope.launch {
-                            val cleared = runCatching {
-                                withContext(Dispatchers.IO) {
-                                    CsvShareCache.clearAll(context)
-                                }
-                            }.isSuccess
-                            busy = false
-                            if (cleared) {
-                                hasShareFile = false
-                                error = null
-                                result = R.string.csv_cache_cleared
-                            } else {
-                                error = R.string.csv_cache_error
-                            }
-                        }
-                    },
-                    enabled = !busy,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) { Text(stringResource(R.string.csv_clear_cache)) }
-            }
         }
+    }
+    if (hasShareFile) {
+        OutlinedButton(
+            onClick = {
+                busy = true
+                scope.launch {
+                    val cleared = runCatching {
+                        withContext(Dispatchers.IO) {
+                            CsvShareCache.clearAll(context)
+                        }
+                    }.isSuccess
+                    busy = false
+                    if (cleared) {
+                        hasShareFile = false
+                        error = null
+                        result = R.string.csv_cache_cleared
+                    } else {
+                        error = R.string.csv_cache_error
+                    }
+                }
+            },
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) { Text(stringResource(R.string.csv_clear_cache)) }
     }
     OutlinedButton(
         onClick = onBack,

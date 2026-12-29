@@ -260,6 +260,7 @@ internal class CaptureUiState : ViewModel() {
     val valueState = mutableStateOf("")
     val rangeStateState = mutableStateOf<RangeState?>(null)
     val noteState = mutableStateOf("")
+    val noteRejectedState = mutableStateOf(false)
     val savedState = mutableStateOf<Reading?>(null)
     val selectedSittingState = mutableStateOf<Sitting?>(null)
     val fromHistoryState = mutableStateOf(false)
@@ -290,6 +291,7 @@ internal class CaptureUiState : ViewModel() {
         valueState.value = ""
         rangeStateState.value = null
         noteState.value = ""
+        noteRejectedState.value = false
         savedState.value = null
         selectedSittingState.value = null
         fromHistoryState.value = false
@@ -335,6 +337,7 @@ internal fun AloeilApp(
     var value by state.valueState
     var rangeState by state.rangeStateState
     var note by state.noteState
+    var noteRejected by state.noteRejectedState
     var saved by state.savedState
     var selectedSitting by state.selectedSittingState
     var fromHistory by state.fromHistoryState
@@ -372,7 +375,10 @@ internal fun AloeilApp(
                 readingId = draft.readingId
                 eye = draft.eye
                 value = draft.input
-                valueError = if (draft.inputRejected) R.string.error_length else null
+                // In a note step the existing rejection flag belongs to the note editor.
+                noteRejected = draft.inputRejected &&
+                    (draft.step == Step.NOTE.name || draft.step == Step.CORRECT_NOTE.name)
+                valueError = if (draft.inputRejected && !noteRejected) R.string.error_length else null
                 rangeState = draft.rangeState
                 note = draft.note
                 fromHistory = draft.fromHistory
@@ -427,7 +433,9 @@ internal fun AloeilApp(
             rangeState = rangeState,
             note = note,
             fromHistory = fromHistory,
-            inputRejected = valueError == R.string.error_length,
+            inputRejected = if (step == Step.NOTE || step == Step.CORRECT_NOTE) {
+                noteRejected
+            } else valueError == R.string.error_length,
         )
     } else null
     LaunchedEffect(draftCheckpoint) {
@@ -457,6 +465,7 @@ internal fun AloeilApp(
                 valueError = null
                 rangeState = null
                 note = ""
+                noteRejected = false
                 saved = null
                 step = Step.EYE
             } catch (cancelled: CancellationException) {
@@ -520,6 +529,7 @@ internal fun AloeilApp(
         value = current.value
         rangeState = current.rangeState
         note = current.note.orEmpty()
+        noteRejected = false
         valueError = null
         step = nextStep
     }
@@ -611,6 +621,7 @@ internal fun AloeilApp(
                 value = current.value
                 rangeState = current.rangeState
                 note = current.note.orEmpty()
+                noteRejected = false
                 step = Step.SAVED
             } else {
                 message = R.string.error_storage
@@ -642,6 +653,7 @@ internal fun AloeilApp(
                 value = ""
                 rangeState = null
                 note = ""
+                noteRejected = false
                 step = Step.DELETED
             } else {
                 message = R.string.error_delete
@@ -789,6 +801,7 @@ internal fun AloeilApp(
                                         value = ""
                                         rangeState = null
                                         note = ""
+                                        noteRejected = false
                                         step = Step.START
                                     } else {
                                         message = R.string.error_storage
@@ -832,11 +845,28 @@ internal fun AloeilApp(
                             step = if (step == Step.VALUE) Step.EYE else Step.CORRECT_CHOICE
                         }
                     }
-                    Step.NOTE -> {
-                        Heading(R.string.add_note)
-                        NoteField(note) { note = it }
-                        Action(R.string.continue_action, busy) { step = Step.REVIEW }
-                        Secondary(R.string.back, busy) { step = Step.VALUE }
+                    Step.NOTE, Step.CORRECT_NOTE -> {
+                        val correcting = step == Step.CORRECT_NOTE
+                        Heading(if (correcting) R.string.correct_note else R.string.add_note)
+                        NoteField(note, noteRejected) { proposed ->
+                            if (proposed.length > 1000) {
+                                noteRejected = true
+                            } else if (proposed != note) {
+                                note = proposed
+                                noteRejected = false
+                            }
+                        }
+                        if (noteRejected) {
+                            Secondary(R.string.keep_note, busy) { noteRejected = false }
+                        }
+                        Action(R.string.continue_action, busy || noteRejected) {
+                            if (!busy && !noteRejected) {
+                                step = if (correcting) Step.CORRECT_REVIEW_NOTE else Step.REVIEW
+                            }
+                        }
+                        Secondary(R.string.back, busy) {
+                            step = if (correcting) Step.CORRECT_CHOICE else Step.VALUE
+                        }
                     }
                     Step.REVIEW -> {
                         Heading(R.string.review_before_save)
@@ -859,6 +889,7 @@ internal fun AloeilApp(
                                 value = ""
                                 rangeState = null
                                 note = ""
+                                noteRejected = false
                                 valueError = null
                                 saved = null
                                 message = null
@@ -872,6 +903,7 @@ internal fun AloeilApp(
                             value = current.value
                             rangeState = current.rangeState
                             note = current.note.orEmpty()
+                            noteRejected = false
                             step = Step.CORRECT_CHOICE
                         }
                         if (!fromHistory) {
@@ -885,12 +917,6 @@ internal fun AloeilApp(
                         Secondary(R.string.correct_value, busy) { chooseCorrection(Step.CORRECT_VALUE) }
                         Secondary(R.string.correct_note, busy) { chooseCorrection(Step.CORRECT_NOTE) }
                         Secondary(R.string.back, busy) { if (!busy) abandonCorrection() }
-                    }
-                    Step.CORRECT_NOTE -> {
-                        Heading(R.string.correct_note)
-                        NoteField(note) { note = it }
-                        Action(R.string.continue_action, busy) { step = Step.CORRECT_REVIEW_NOTE }
-                        Secondary(R.string.back, busy) { step = Step.CORRECT_CHOICE }
                     }
                     Step.CORRECT_REVIEW_EYE, Step.CORRECT_REVIEW_VALUE, Step.CORRECT_REVIEW_NOTE -> {
                         Heading(R.string.review_correction)
@@ -931,6 +957,7 @@ internal fun AloeilApp(
                                 value = ""
                                 rangeState = null
                                 note = ""
+                                noteRejected = false
                                 valueError = null
                                 saved = null
                                 message = null
@@ -955,6 +982,7 @@ internal fun AloeilApp(
                                 value = ""
                                 rangeState = null
                                 note = ""
+                                noteRejected = false
                                 valueError = null
                                 saved = null
                                 message = null
@@ -1016,6 +1044,7 @@ internal fun AloeilApp(
                             value = reading.value
                             rangeState = reading.rangeState
                             note = reading.note.orEmpty()
+                            noteRejected = false
                             step = Step.HISTORY_READING
                         },
                         onBack = { step = if (historyReturnToFinished) Step.FINISHED else Step.START },
@@ -1145,12 +1174,20 @@ internal fun eyeLabel(eye: Eye?): String = when (eye) {
 }
 
 @Composable
-private fun NoteField(note: String, onChange: (String) -> Unit) {
+private fun NoteField(note: String, rejected: Boolean, onChange: (String) -> Unit) {
     OutlinedTextField(
         value = note,
-        onValueChange = { if (it.length <= 1000) onChange(it) },
+        onValueChange = onChange,
         label = { Text(stringResource(R.string.note_label)) },
-        supportingText = { Text(stringResource(R.string.note_hint)) },
+        isError = rejected,
+        supportingText = {
+            if (rejected) {
+                Text(stringResource(R.string.error_note_length),
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive })
+            } else {
+                Text(stringResource(R.string.note_hint))
+            }
+        },
         minLines = 2,
         modifier = Modifier.fillMaxWidth().moveFocusOnTab(),
     )

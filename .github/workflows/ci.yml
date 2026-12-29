@@ -162,7 +162,7 @@ jobs:
           ./gradlew :app:assembleRelease
           cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/upgrade/baseline.apk"
           # Test whether old code reads the updated data without a destructive downgrade.
-          sed -i 's/versionCode = 1$/versionCode = 3/' app/build.gradle.kts
+          sed -i 's/versionCode = 1$/versionCode = 4/' app/build.gradle.kts
           ./gradlew --stop
           ./gradlew --no-daemon :app:assembleRelease
           cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/upgrade/fallback.apk"

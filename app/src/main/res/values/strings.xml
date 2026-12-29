@@ -105,6 +105,8 @@
     <string name="above_range">Above device range</string>
     <string name="add_note">Add an optional note</string>
     <string name="note_label">Note</string>
+    <string name="error_note_length">Change rejected. Use up to 1,000 characters or keep the note shown.</string>
+    <string name="keep_note">Keep the note shown</string>
     <string name="note_hint">Optional; up to 1,000 characters.</string>
     <string name="note_summary">Note: %1$s</string>
     <string name="correct_note">Correct the note</string>
@@ -181,7 +183,7 @@
     <string name="csv_cache_cleared">Temporary CSV files cleared from this phone.</string>
     <string name="csv_cache_error">Could not clear the temporary CSV files. Try again.</string>
     <string name="recovery_unreadable_title">Local readings cannot be opened</string>
-    <string name="recovery_unreadable_body">The phone cannot read its encrypted local data. Nothing has been deleted. If you have an Aloeil encrypted backup and its passphrase, you can reset this unreadable local copy and then restore the backup. Without a backup, the local readings may not be recoverable.</string>
+    <string name="recovery_unreadable_body">The phone cannot read its encrypted local data. If you have an Aloeil encrypted backup and its passphrase, you can reset this unreadable local copy and then restore the backup. Without a backup, the local readings may not be recoverable.</string>
     <string name="recovery_keep_backup">Keep the backup file and passphrase separately. You can leave this screen without resetting.</string>
     <string name="recovery_prepare_reset">Review local reset</string>
     <string name="recovery_confirm_title">Delete unreadable local data?</string>
