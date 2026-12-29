@@ -155,6 +155,18 @@ internal fun ArchiveTransferScreen(repository: ReadingRepository, onBack: () -> 
         }
     }
 
+    fun editPassphrase(route: TransferStep, input: String) {
+        if (busy || step != route) return
+        if (input.length > ArchiveCodec.MAX_PASSPHRASE_LENGTH) {
+            // A rejected paste must never leave the previous masked secret usable.
+            passphrase = ""
+            error = R.string.archive_passphrase_long
+        } else {
+            passphrase = input
+            error = null
+        }
+    }
+
     fun writeArchive(uri: Uri, bytes: ByteArray) {
         busy = true
         error = null
@@ -250,6 +262,7 @@ internal fun ArchiveTransferScreen(repository: ReadingRepository, onBack: () -> 
     }
 
     fun prepareExport() {
+        if (busy || step != TransferStep.EXPORT || error == R.string.archive_passphrase_long) return
         if (passphrase.length < ArchiveCodec.MIN_PASSPHRASE_LENGTH) {
             error = R.string.archive_passphrase_short
             return
@@ -283,6 +296,7 @@ internal fun ArchiveTransferScreen(repository: ReadingRepository, onBack: () -> 
     }
 
     fun restore() {
+        if (busy || step != TransferStep.IMPORT_PREVIEW || passphrase.isEmpty()) return
         val bytes = archiveBytes ?: return
         val secret = passphrase.toCharArray()
         archiveBytes = null
@@ -321,16 +335,12 @@ internal fun ArchiveTransferScreen(repository: ReadingRepository, onBack: () -> 
                 TransferHeading(R.string.archive_create)
                 Text(stringResource(R.string.archive_export_explain))
                 PassphraseField(passphrase, enabled = !busy) { input ->
-                    if (busy) return@PassphraseField
-                    if (input.length <= ArchiveCodec.MAX_PASSPHRASE_LENGTH) {
-                        passphrase = input
-                        error = null
-                    } else error = R.string.archive_passphrase_long
+                    editPassphrase(TransferStep.EXPORT, input)
                 }
                 TransferButton(
                     if (pendingExportUri == null) R.string.archive_choose_destination
                     else R.string.archive_write_selected_file,
-                    busy,
+                    busy || error == R.string.archive_passphrase_long,
                 ) { prepareExport() }
                 TransferSecondary(R.string.back, busy) {
                     passphrase = ""
@@ -347,17 +357,14 @@ internal fun ArchiveTransferScreen(repository: ReadingRepository, onBack: () -> 
                 TransferHeading(R.string.archive_restore)
                 Text(stringResource(R.string.archive_import_explain))
                 PassphraseField(passphrase, enabled = !busy) { input ->
-                    if (busy) return@PassphraseField
-                    if (input.length <= ArchiveCodec.MAX_PASSPHRASE_LENGTH) {
-                        passphrase = input
-                        error = null
-                    } else error = R.string.archive_passphrase_long
+                    editPassphrase(TransferStep.IMPORT, input)
                 }
                 TransferButton(
                     if (pendingImportUri == null) R.string.archive_choose_file
                     else R.string.archive_review_selected_file,
                     busy || passphrase.isEmpty(),
                 ) {
+                    if (busy || step != TransferStep.IMPORT || passphrase.isEmpty()) return@TransferButton
                     val selected = pendingImportUri
                     if (selected == null) openDocument.launch(arrayOf("application/octet-stream"))
                     else {
@@ -398,7 +405,7 @@ internal fun ArchiveTransferScreen(repository: ReadingRepository, onBack: () -> 
                     if (activeImportId == null) R.string.archive_restore_explain
                     else R.string.archive_importing,
                 ))
-                TransferButton(R.string.archive_confirm_restore, busy) { restore() }
+                TransferButton(R.string.archive_confirm_restore, busy || passphrase.isEmpty()) { restore() }
                 TransferSecondary(R.string.back, busy) {
                     archiveBytes?.fill(0)
                     archiveBytes = null

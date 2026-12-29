@@ -104,6 +104,8 @@
     <string name="above_range">Au-dessus de la plage de l’appareil</string>
     <string name="add_note">Ajouter une note facultative</string>
     <string name="note_label">Note</string>
+    <string name="error_note_length">Modification refusée. Limitez la note à 1 000 caractères ou conservez le texte affiché.</string>
+    <string name="keep_note">Conserver la note affichée</string>
     <string name="note_hint">Facultative ; 1 000 caractères maximum.</string>
     <string name="note_summary">Note : %1$s</string>
     <string name="correct_note">Corriger la note</string>
@@ -180,7 +182,7 @@
     <string name="csv_cache_cleared">Fichiers CSV temporaires supprimés de ce téléphone.</string>
     <string name="csv_cache_error">Impossible de supprimer les fichiers CSV temporaires. Réessayez.</string>
     <string name="recovery_unreadable_title">Impossible d’ouvrir les relevés locaux</string>
-    <string name="recovery_unreadable_body">Ce téléphone ne peut pas lire ses données locales chiffrées. Rien n’a été supprimé. Si vous avez une sauvegarde Aloeil chiffrée et sa phrase secrète, vous pouvez réinitialiser cette copie illisible, puis restaurer la sauvegarde. Sans sauvegarde, les relevés locaux risquent d’être irrécupérables.</string>
+    <string name="recovery_unreadable_body">Ce téléphone ne peut pas lire ses données locales chiffrées. Si vous avez une sauvegarde Aloeil chiffrée et sa phrase secrète, vous pouvez réinitialiser cette copie illisible, puis restaurer la sauvegarde. Sans sauvegarde, les relevés locaux risquent d’être irrécupérables.</string>
     <string name="recovery_keep_backup">Conservez le fichier de sauvegarde et la phrase secrète séparément. Vous pouvez quitter cet écran sans réinitialiser.</string>
     <string name="recovery_prepare_reset">Examiner la réinitialisation</string>
     <string name="recovery_confirm_title">Supprimer les données locales illisibles ?</string>

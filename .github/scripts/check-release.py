@@ -25,8 +25,8 @@ a = "{http://schemas.android.com/apk/res/android}"
 app = manifest.find("application")
 sdk = manifest.find("uses-sdk")
 require(manifest.get("package") == "org.aloeil.app", "Wrong package")
-require(manifest.get(a + "versionCode") == "2" and
-        manifest.get(a + "versionName") == "0.1.1", "Wrong update version")
+require(manifest.get(a + "versionCode") == "3" and
+        manifest.get(a + "versionName") == "0.1.2", "Wrong update version")
 require(sdk.get(a + "minSdkVersion") == "26" and
         sdk.get(a + "targetSdkVersion") == "35", "Unexpected SDK range")
 require(app.get(a + "allowBackup") == "false", "Backup must be disabled")
