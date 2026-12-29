@@ -1,8 +1,32 @@
 # P5 validation evidence and release gate
 
-Status: in progress. All automated fixtures are synthetic. A passing emulator run is evidence for the tested build only; it is not a representative-device or intended-user acceptance.
+## Completed technical validation on `dev`
 
-## Current operational status — 2026-10-03
+The P5 engineering work is complete for synthetic data. The project closed P6
+without running a private pilot or publishing a release. The representative-device
+and intended-user checklists below remain prerequisites for any future pilot.
+Physical TalkBack gestures, speech and visual accessibility have no certification.
+
+| Change | Independent review | Hosted validation |
+| --- | --- | --- |
+| [PR #9](https://github.com/fr-meyer/aloeil/pull/9) merged on 2026-10-21 as `99d9fb0` | [63 of 63 files](https://github.com/fr-meyer/aloeil/pull/9#pullrequestreview-5603090189) at `9421c40`, no findings | [CI on the reviewed head](https://github.com/fr-meyer/aloeil/actions/runs/39633376067) passed |
+| [PR #11](https://github.com/fr-meyer/aloeil/pull/11) merged on 2026-11-06 as `95fbfa3` | [14 of 14 files](https://github.com/fr-meyer/aloeil/pull/11#pullrequestreview-5609640398) at `ca6638d`, no findings | [PR CI](https://github.com/fr-meyer/aloeil/actions/runs/39727782811) and [dev CI](https://github.com/fr-meyer/aloeil/actions/runs/42181668561) passed |
+
+The PR #11 review recorded an approved structured verdict. GitHub displayed
+it as a comment because the same app opened the PR. Its changes restrict the
+synthetic test provider and pluralize counts across all three languages.
+The merged tree matches the reviewed source tree.
+
+On `95fbfa352a90842552475689fbe3b9f62412a9f4`, the CI log records 151 API 30
+tests starting and finishing. JVM tests, unsigned release assembly, release lint,
+debug APK checksums and fresh Room v3 schema verification passed. Each later
+candidate needs its own validation. No automated run authorizes installation
+on a phone containing personal data.
+
+The dated notes below preserve earlier decisions and failures. Statements about
+pending reviews or tests in those notes apply to their respective revisions.
+
+## Historical baseline and follow-up — 2026-10-03
 
 PR 7 baseline is `4d076cbae4a1d95d81f2ee5127739d685821b12a`.
 The CSV follow-up in [PR 8](https://github.com/fr-meyer/aloeil/pull/8) is
@@ -102,7 +126,7 @@ Schema/version, crypto formats, migrations, permissions, dependencies and signin
 are unchanged. History filtering cost at the supported maximum and singular count
 wording are preserved nonblocking follow-ups, not claimed completed acceptance.
 
-## Remaining intended-user acceptance — no health values required
+## Intended-user acceptance before any future pilot
 
 Record only pass/fail and wording or navigation feedback; do not collect readings,
 archives, passphrases or screenshots of personal history.
@@ -249,7 +273,7 @@ Save start race: CSV, encrypted export and restore consult the process-owned Sta
 
 CSV cleanup cancellation: JobScheduler stop cancels the owned coroutine, cleanup checks cancellation between deletions, and completion is gated by the active job identity on Main. A stopped-cleanup regression leaves the remaining files for retry and verifies repeated cleanup is harmless.
 
-## Earlier review and local follow-up
+## Historical review and local follow-up
 
 The [fresh named review](https://github.com/fr-meyer/aloeil/pull/9#pullrequestreview-5399588623)
 for head `7f02d94143e67ff99814729dd35adfd3ffa846f3` against base
@@ -298,7 +322,7 @@ waived.
 
 Abandoned correction regression: changing eye, going Back, then correcting a numeric value preserves the saved eye. Each newly chosen correction resets fields from the committed reading; numeric correction also uses the committed eye. Real Galaxy Tab and Shift+Tab passed at Samsung maximum 2.0x; Compose key tests explicitly establish keyboard input mode before direct key injection.
 
-## Review of 7a41242 and prepared remediation
+## Historical review of 7a41242 and prepared remediation
 
 [CI 200](https://github.com/fr-meyer/aloeil/actions/runs/37109230526) passed for
 `7a4124242cb13c482abbb72e8f0a1bd37e4fc8ff`: Android compilation, 105 synthetic

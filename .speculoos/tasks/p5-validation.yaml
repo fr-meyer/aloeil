@@ -1,11 +1,12 @@
 id: p5-validation
 title: Validate accessibility, privacy, and data integrity
 summary: Exercise synthetic end-to-end capture and privacy checks, then record representative-device acceptance before a private pilot.
-status: in-progress
+status: completed
 branch: aloeil/p5-csv-usability
 base_branch: dev
 dependencies:
   - p2-local-first-data-recovery
+  - p3-history-filters-graphs
   - p4-consented-export-sharing
 scope:
   - synthetic capture, correction, undo, deletion, restart, migration, and restore tests
@@ -30,6 +31,9 @@ validation:
   - ./gradlew --no-daemon :app:testSyntheticDebugUnitTest :app:pixel2api30DebugAndroidTest
   - git diff --check
 executor: codex-only
-branch_plan: publish the combined user-authored candidate to dev with source PRs 7 and 8 retained; exact-head review and representative-device acceptance precede merge
+branch_plan: PR 9 integrated the P5 candidate into dev. PR 11 completed the provider and pluralization follow-up.
+completion: Synthetic technical validation only. The private pilot and release were closed without execution.
+evidence:
+  - docs/validation/p5-evidence.md
 private_data_scan: required before publication
 publish_authority: operator-approved implementation go; P6 real readings require intended-user consent

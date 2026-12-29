@@ -36,10 +36,16 @@ with the exact artifact-origin record in
 `docs/validation/room-schema-v3-provenance.json`. The seven tables, columns,
 primary keys and outbox index match the unchanged source; checksum/source hashes
 and the actual merge checkout/tree were verified. This is schema structure only,
-with no reading rows. The newly retained baseline still needs its own candidate
-CI and complete named review; versions 1 and 2 were not reconstructed. The
-[schema retention handoff](../validation/p5-evidence.md#release-validation-follow-ups)
-records the remaining evidence work without inventing a generated baseline.
+with no reading rows. [Later reviewed builds](../validation/p5-evidence.md#completed-technical-validation-on-dev)
+reproduced the tracked v3 schema. Versions 1 and 2 have migration tests but no
+reconstructed compiler snapshots.
+
+## Action runtimes
+
+Checkout and Java setup use v5, Gradle setup uses v5, Android setup uses v4
+and both artifact uploads use v6. These actions target Node.js 24. The runner
+still uses JDK 17 for Gradle and the Android build. Both evidence artifacts
+retain their 14-day expiry.
 
 ## Pinned build inputs
 

@@ -21,7 +21,15 @@ See [the approved product and privacy baseline](docs/product-privacy-baseline.md
 
 ## Project status
 
-P5 technical validation is recorded for PR 7 head `4d076cbae4a1d95d81f2ee5127739d685821b12a`. Signed 0.1.0 was installed on the intended phone; the owner confirmed restoration and phone security cleanup on 2026-09-30. Intended-user comfort/privacy acceptance and the separately consented private pilot remain open. See [the validation evidence and remaining gates](docs/validation/p5-evidence.md). The repository contains no real health data.
+The Android implementation and synthetic validation are complete on `dev`.
+[PR #9](https://github.com/fr-meyer/aloeil/pull/9) integrated the validation work.
+[PR #11](https://github.com/fr-meyer/aloeil/pull/11) restricted the test provider
+and updated English, French and Korean count wording. The [validation record](docs/validation/p5-evidence.md)
+links the reviewed commits and Android test results.
+
+The private pilot and public release are outside the completed scope. Any future
+pilot requires representative-device checks, intended-user acceptance and separate
+consent. The earlier signed installation does not qualify later builds.
 
 ## License
 

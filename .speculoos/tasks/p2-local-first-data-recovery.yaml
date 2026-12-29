@@ -1,14 +1,13 @@
 id: p2-local-first-data-recovery
 title: Build local-first readings data and recovery
 summary: Implement durable on-phone storage, migrations, an outbox, honest save and backup states, and loss-resistant recovery using synthetic fixtures only.
-status: in-progress
+status: completed
 branch: aloeil/p2-local-first-data-recovery
 base_branch: dev
 dependencies:
   - p0-product-privacy-brief
-blockers:
-  - Representative-device accessibility and fresh-profile recovery validation remain.
-  - Residual SQLite metadata privacy decision remains.
+blockers: []
+completion: Local storage, migrations and recovery passed synthetic validation. Device and residual metadata acceptance remain prerequisites for a future pilot.
 scope:
   - local encrypted database and schema migrations
   - immutable reading identifiers and sitting identifiers
@@ -41,6 +40,8 @@ validation:
   - ./gradlew --no-daemon :app:testSyntheticDebugUnitTest :app:pixel2api30DebugAndroidTest
   - git diff --check
 executor: codex-only
-branch_plan: complete local data and recovery on the GCP-authored PR against dev; keep pilot and real readings gated
+branch_plan: The integrated P2 through P5 work on dev includes local storage and recovery.
+evidence:
+  - docs/validation/p5-evidence.md
 private_data_scan: required before publication
 publish_authority: operator-approved implementation go; external writes remain exact-head review gated

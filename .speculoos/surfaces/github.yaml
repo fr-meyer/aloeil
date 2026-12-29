@@ -15,11 +15,12 @@ current_task:
   pull_request: https://github.com/fr-meyer/aloeil/pull/9
   project_item: null
   branch: aloeil/p5-csv-usability
-  status: in-progress
-  project_status: In Progress
+  status: completed
+  project_status: null
 notes:
   - Repository source and synthetic fixtures are public; real readings are forbidden.
   - Initial repository bootstrap uses the constrained Mergeguez broker.
   - Future feature work targets dev through reviewed pull requests.
   - Source PRs 7 and 8 retain the original P5 and CSV follow-up history and evidence.
-  - GitHub Actions runs synthetic JVM and API 30 emulator tests; P5 representative-device and privacy checks remain.
+  - PR 9 merged the P5 synthetic validation work into dev. PR 11 merged the test provider and pluralization follow-up.
+  - The private pilot and release were closed without execution. Representative-device and privacy acceptance are required for any future pilot.
