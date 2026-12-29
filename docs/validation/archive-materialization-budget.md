@@ -63,5 +63,6 @@ one additional note rejects export with the same typed limit. It retires the
 synthetic source buffer first and uses a delegating one-record override instead
 of allocating another large model graph.
 
-Compilation and Android execution are pending. No exhaustion or peak-heap
-measurement is claimed. Any new exact-head CI result must be recorded separately.
+The [dev CI run](https://github.com/fr-meyer/aloeil/actions/runs/42181668561)
+at `95fbfa3` passed compilation and the API 30 suite containing these tests.
+This result does not establish peak heap usage or an exhaustion threshold.

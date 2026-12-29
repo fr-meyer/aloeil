@@ -54,7 +54,7 @@ recreation. Starting a new save clears that old feedback before the picker opens
 canceling the new picker must not restore the previous success message. Reading
 snapshots and CSV contents are not placed in Activity saved state.
 
-This feature uses synthetic fixtures in development and CI. Existing baseline
-technical evidence is recorded in `docs/validation/p5-evidence.md` and PR 7.
-The local follow-up needs its own exact-head tests. Intended-user accessibility,
-privacy acceptance and separate pilot consent remain open.
+This feature uses synthetic fixtures in development and CI.
+[PR #9 and the subsequent dev run](../validation/p5-evidence.md#completed-technical-validation-on-dev)
+covered the CSV follow-up. Any future pilot requires separate accessibility
+and privacy acceptance, consent and a deliberate choice of recipient.

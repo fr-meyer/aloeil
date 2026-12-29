@@ -6,14 +6,14 @@ repository:
   upstream: null
   fork: fr-meyer/aloeil
   base_branch: dev
-  working_branch: aloeil/p5-csv-usability
+  working_branch: dev
   default_branch: main
 status:
-  phase: implementation-in-progress
+  phase: completed
   pret_a_coder: ready
-  blocker_summary:
-    - Representative-device accessibility, three-locale parity, and fresh-profile recovery remain
-    - Intended-user residual SQLite metadata acceptance and P6 pilot consent remain
+  blocker_summary: []
+  completed_scope: P0 through P5 implementation and synthetic technical validation
+  excluded_scope: P6 private pilot and release closed without execution
 builder:
   provider: github-actions
   workflow: .github/workflows/ci.yml
@@ -68,12 +68,12 @@ surfaces:
     file: .speculoos/surfaces/github.yaml
   github_pull_request:
     enabled: true
-    status: open
+    status: merged
     base_branch: dev
     head_branch: aloeil/p5-csv-usability
     default_branch: main
     pull_request: https://github.com/fr-meyer/aloeil/pull/9
-    head_sha: null
+    head_sha: 9421c407e9e6093dfb863ab1253acb6587e164f2
   vibe_kanban:
     enabled: planned
     status: not-mapped
@@ -100,6 +100,5 @@ gates:
     - backup-and-restore-acceptance-pass
     - accessibility-validation-pass
 current_task: p5-validation
-next_tasks:
-  - p6-private-pilot-release
+next_tasks: []
 surfaces_local_only: false
