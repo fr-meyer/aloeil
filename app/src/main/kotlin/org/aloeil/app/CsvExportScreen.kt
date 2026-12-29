@@ -140,10 +140,13 @@ internal fun CsvExportScreen(repository: ReadingRepository, onBack: () -> Unit) 
     val createDocument = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument(CsvExport.mimeType),
     ) { uri ->
+        // A recreated screen may finish reloading before the picker returns.
+        // With no snapshot forthcoming, a late result must not lock Back or cleanup.
+        if (loadFailed || busy || uri == null) return@rememberLauncherForActivityResult
         result = null
         error = null
-        pendingSaveUri = uri?.toString()
-        busy = uri != null
+        pendingSaveUri = uri.toString()
+        busy = true
     }
 
     fun share() {
